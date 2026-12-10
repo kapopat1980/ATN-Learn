@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "ATN-Learn: Attention-, Time- and Network-Aware Personalization of Micro-Learning Content Using a Constrained Contextual Bandit (code and results)"
+authors:
+  - family-names: Popat
+    given-names: Kalpesh
+    affiliation: "Marwadi University"
+doi: 10.5281/zenodo.25033162
+repository-code: "https://github.com/kapopat1980/ATN-Learn"
+license: MIT

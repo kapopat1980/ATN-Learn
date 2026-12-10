@@ -7,7 +7,7 @@ Code and result tables for "ATN-Learn: Attention-, Time- and Network-Aware Perso
 ## Contents
 - `atn_learn.py` - single-file experiment code (numpy and scipy only; pandas is used only for table inspection). Run `python atn_learn.py --selftest` first.
 - `ATN_Learn_Experiments_v3.ipynb` - notebook that regenerates the tables (not run on Kaggle by the author; run it before relying on it).
-- `results/` - per-seed, summary and comparison CSVs and configs for each run directory reported in the paper.
+- `results/` - all runs combined: `all_per_seed.csv`, `all_summary.csv`, `all_comparisons.csv` (column `run` names the run directory used in the paper) and `all_configs.json`.
 - `scripts/` - shell scripts used for the tuning (validation seeds 300-307) and held-out test (seeds 400-409).
 
 ## Seeds used in the paper
@@ -28,3 +28,10 @@ Known-budget and match-reward runs add `--known_budget 1 --reward_mode match`. R
 
 ## Licence
 Code: MIT (see LICENSE). Data sets keep their own licences.
+
+## Added analyses
+- `analysis/ednet_validity.py <KT1 folder> <questions.csv>` - real-data check of the attention proxy and an observational difficulty-matching check (Sections 6.12). Run with `python -I`.
+- Runs `t30_syn` (30-seed synthetic replication, seeds 600-629) and `ed_default`, `ed_def_b`, `ed_def_c` (EdNet-calibrated default, seeds 500-529) are in the combined result files.
+
+## Citation
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25033162 . See `CITATION.cff`.
