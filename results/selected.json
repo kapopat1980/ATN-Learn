@@ -1,0 +1,1 @@
+{"atn": "b0.1_l0.5", "atn_noq": "b0.1_l0.8", "linucb": "b0.1_l0.5", "lints": "b0.05_l0.8", "cf_knn": "b0.05_l0.5", "popularity": "b0.05_l0.5", "kt_rec": "b0.05_l0.5", "random": "b0.05_l0.5", "atn_nonet": "b0.1_l0.5", "atn_noatt": "b0.05_l0.5", "atn_noknow": "b0.5_l0.5", "atn_nofmt": "b0.1_l0.8", "atn_nolen": "b0.05_l0.5", "atn_noprice": "b0.05_l0.5", "atn_nofilter": "b0.25_l0.5"}
