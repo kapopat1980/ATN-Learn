@@ -5,6 +5,9 @@ authors:
   - family-names: Popat
     given-names: Kalpesh
     affiliation: "Marwadi University"
+  - family-names: Meva
+    given-names: Divyakant
+    affiliation: "Marwadi University"
 doi: 10.5281/zenodo.25033162
 repository-code: "https://github.com/kapopat1980/ATN-Learn"
 license: MIT

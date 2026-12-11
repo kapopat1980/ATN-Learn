@@ -60,7 +60,7 @@ class Cfg:
     lam: float = 0.5; beta: float = 1.0; eta: float = 0.1; eps: float = 0.05
     kappa: float = 0.8; rho: float = 0.8; W: int = 10; mu_max: float = 5.0; reg: float = 1.0
     delta: float = 2.0; tau_ref: float = 90.0; ts_v: float = 0.5
-    reward_mode: str = "proxy"                              # proxy | oracle (uses hidden true gain; diagnostic only) | match (difficulty-match term)
+    reward_mode: str = "proxy"                              # proxy | progress | band | oracle (uses hidden true gain; diagnostic only) | match (difficulty-match term)
     trace_dir: str = ""; trace_col: str = ""; trace_scale: float = 1.0; items_file: str = ""
 
 
@@ -363,6 +363,10 @@ def run_policy(world, pol, seed, lis=None, log=None):
                     mk_old = mt[k]; mt[k] += .18 * world.true_eff(i, v, att) * zone * (1 - mt[k])
                     m_old = me[k]; me[k] = bkt_update(m_old, correct)
                     if cfg.reward_mode == "oracle": gp = float(np.clip((mt[k] - mk_old) / max(1 - mk_old, 1e-3) / 0.25, 0, 1))
+                    elif cfg.reward_mode in ("progress", "band"):
+                        # PRE-REGISTERED (2026-12-11, before any run): agent-observable only; weight BKT gain by surprise (1 - predicted success)
+                        pp = float(sigm(logit(m_old) - world.hhat[i])); g0 = float(np.clip((me[k] - m_old) / max(1 - m_old, 1e-3), 0, 1))
+                        gp = float(np.clip(g0 * 2 * (1 - pp), 0, 1)) if cfg.reward_mode == "progress" else (g0 if 0.5 <= pp <= 0.8 else 0.0)
                     elif cfg.reward_mode == "match": gp = float(np.exp(-(world.hhat[i] - logit(m_old)) ** 2 / (2 * 1.5 ** 2)))
                     else: gp = float(np.clip((me[k] - m_old) / max(1 - m_old, 1e-3), 0, 1))
                     y = cfg.lam * gp + (1 - cfg.lam)
